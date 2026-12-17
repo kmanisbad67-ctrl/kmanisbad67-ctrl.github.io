@@ -2,10 +2,6 @@ import { defineConfig } from 'vite';
 
 import { phonePlugin } from './tools/phone-server.js';
 
-import { defineConfig } from 'vite';
-
-import { phonePlugin } from './tools/phone-server.js';
-
 export default defineConfig({
   base: '/GTA-Times-Square/',
   plugins: [phonePlugin()],
