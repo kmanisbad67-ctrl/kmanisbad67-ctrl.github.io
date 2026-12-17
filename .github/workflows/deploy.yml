@@ -1,11 +1,26 @@
-import { defineConfig } from 'vite';
-
-import { phonePlugin } from './tools/phone-server.js';
-
-export default defineConfig({
-  base: '/GTA-Times-Square/',
-  plugins: [phonePlugin()],
-  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**'] }, hmr: false },
-  build: { target: 'es2022', chunkSizeWarningLimit: 4000 },
-  clearScreen: false,
-});
+name: Build and Deploy
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+      - run: pnpm install
+      - run: pnpm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
